@@ -1,0 +1,173 @@
+1️⃣ Subtitle Source
+
+Answer: for now I want the source of the subtitles to be from external subtitle file, but there should be an option 1) take audio and generate subtitles or 2) the user can have subtitle file already and use that. 
+
+2️⃣ Real-time vs Preloaded
+
+Answer: Yes, I want the subtitles synced while the video plays. 
+
+3️⃣ Audio Input
+
+Answer: its basically an application to give subtitles for the video played by the user, and if the user chooses real time then we can choose the audio input type. for now we are only concentrating on the external source. 
+
+4️⃣ Floating Window Behavior
+
+Answer: must features = {resizable, transparent background and draggable}; make appropriate={click-through, Always-on-top}
+
+5️⃣ Subtitle Display Style
+
+Answer: for now make the Subtitle display style = fixed (make sure that its black and good size -- we will make it flexible in next iteration)
+
+6️⃣ Technology Preference
+
+Are you okay with:
+
+Answer: Make it with Python and must be light weight
+
+7️⃣ Offline vs Online
+
+Answer: Fully Offline -- for this iteration to run the external subtitles -- if they choose real time then using online apis. 
+
+8️⃣ Extra Features (Optional)
+
+Answer: we will keep these for next iteration 
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1️⃣ Video Player Integration
+
+Should the app detect any video playing on the screen (e.g., YouTube, VLC, MP4 in Windows Media Player), or do you want the user to manually load a video file into the app?
+
+Answer: if they use external source subtitles, there is no need to detect
+
+2️⃣ Subtitle File Format
+
+Which formats should we support for now?
+
+.srt
+
+.vtt
+
+Both?
+
+Answer: both
+
+3️⃣ Sync Mechanism
+
+Should the floating subtitle auto-sync based on video timestamp (like VLC does) using the subtitle file timestamps?
+
+Once I have these answers, I can start building the app.
+
+Answer: Yes
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+App Requirements – Iteration 1
+
+Subtitle Source:
+
+External subtitle file (.srt / .vtt)
+
+Future: option to generate from audio
+
+Sync:
+
+Floating window reads timestamps from subtitle file and displays subtitles in sync with the video
+
+Floating Window:
+
+Resizable, transparent background, draggable
+
+Optional: click-through, always-on-top
+
+Subtitle Display:
+
+Fixed style (black text, good readable size)
+
+Tech Stack:
+
+Python (lightweight)
+
+Offline:
+
+Fully offline for this iteration
+
+Extra Features:
+
+Reserved for next iteration (translation, hotkeys, audio input, etc.)
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Iteration-1 
+
+Perfect! ✅ We’ll do Iteration 1 – Manual Sync.
+
+Here’s the plan for Iteration 1:
+
+Features
+
+Floating subtitle window
+
+Transparent background
+
+Draggable
+
+Resizable
+
+Always-on-top
+
+Subtitle support
+
+External subtitle files (.srt and .vtt)
+
+Shows text in black, readable font
+
+Syncs according to timestamps in the subtitle file
+
+Manual offset adjustment
+
+Slider or input box to shift subtitles forward/backward to match video
+
+Offline
+
+No internet or external APIs needed
+
+Tech Stack
+
+Python 3.11+
+
+PyQt5 / PyQt6 (for floating window GUI)
+
+pysrt (for .srt)
+
+webvtt-py (for .vtt)
+
+time / threading (for syncing subtitles with real time)
+
+How It Works
+
+User opens the video in any player.
+
+User loads subtitle file in our app.
+
+App starts a timer from 0 (or from offset), reading subtitle timestamps.
+
+Floating window shows subtitles based on current time + offset.
+
+User can adjust offset if subtitles are out-of-sync.
+
+If you want, I can write the full Python code for this iteration, ready to run on Windows, including:
+
+Floating window
+
+Subtitle parsing
+
+Real-time display
+
+Offset adjustment
+
+Do you want me to go ahead and do that next?
+
